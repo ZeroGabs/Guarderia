@@ -13,7 +13,10 @@ class AbonoController extends Controller
     public function index()
     {
         //
-        return view("abonos.index");
+        $abonos = Abono::all();
+
+       // dd($personas);
+        return view('abonos.index', compact('abonos'));
     }
 
     /**
@@ -30,12 +33,8 @@ class AbonoController extends Controller
      */
     public function store(Request $request)
     {
-        //
-        //dd($request->all());
         Abono::create($request->all());
-
-        return("ok");
-
+        return redirect()->route('abonos.index');
     }
 
     /**
@@ -51,7 +50,7 @@ class AbonoController extends Controller
      */
     public function edit(Abono $abono)
     {
-        //
+         return view('abonos.edit', compact('abono'));
     }
 
     /**
@@ -59,7 +58,9 @@ class AbonoController extends Controller
      */
     public function update(Request $request, Abono $abono)
     {
-        //
+        $abono->update($request->all());
+
+       return redirect()->route('abonos.index');
     }
 
     /**
@@ -67,6 +68,7 @@ class AbonoController extends Controller
      */
     public function destroy(Abono $abono)
     {
-        //
+        $abono->delete();
+        return redirect()->route('abonos.index');
     }
 }

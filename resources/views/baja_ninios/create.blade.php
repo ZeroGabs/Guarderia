@@ -15,8 +15,8 @@
                         @csrf
                         <div class="row">
                             <div class="col-md-6 mb-3">
-                                <label for="id_baja" class="form-label">Id Baja del Niño</label>
-                                <input type="number" class="form-control" id="id_baja" name="id_baja" placeholder="Ej. 1">
+                                <label for="id_ninio" class="form-label">Id Baja del Niño</label>
+                                <input type="number" class="form-control" id="id_ninio" name="id_ninio" placeholder="Ej. 1">
                             </div>
 
                             <div class="col-md-6 mb-3">

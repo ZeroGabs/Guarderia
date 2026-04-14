@@ -231,6 +231,9 @@
             <li class="nav-item">
               <a class="nav-link active" aria-current="page" href="{{url('ingredientes')}}">Ingredientes</a>
             </li>
+             <li class="nav-item">
+              <a class="nav-link active" aria-current="page" href="{{url('registro_cuentas')}}">Cuentas</a>
+            </li>
             <li class="nav-item">
               <a class="nav-link active" aria-current="page" href="#">Home</a>
             </li>

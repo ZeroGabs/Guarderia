@@ -3,12 +3,14 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\SoftDeletes;
 
 class baja_ninios extends Model
 {
-    //
+    
+    use softDeletes;
     protected $table="baja_ninios";
-    //protected $primary_key="id_abono";
+    protected $primaryKey="id_baja";
     public $timestamps = false;
 
     protected $fillable=[

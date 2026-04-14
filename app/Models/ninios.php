@@ -3,11 +3,13 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\SoftDeletes;
 
 class ninios extends Model
 {
-    //
-     protected $table="ninios";
+    use softDeletes;
+    protected $table="ninios";
+    protected $primaryKey="id_ninio";
     public $timestamps = false;
 
     protected $fillable=[

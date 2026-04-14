@@ -12,8 +12,8 @@ class FamiliaresController extends Controller
      */
     public function index()
     {
-        //
-        return view("familiares.index");
+       $familiares = Familiares::all();
+        return view('familiares.index', compact('familiares'));
     }
 
     /**
@@ -30,16 +30,14 @@ class FamiliaresController extends Controller
      */
     public function store(Request $request)
     {
-        //
         Familiares::create($request->all());
-
-        return("ok");
+        return redirect()->route('familiares.index');
     }
 
     /**
      * Display the specified resource.
      */
-    public function show(familiares $familiares)
+    public function show(familiares $familiar)
     {
         //
     }
@@ -47,24 +45,27 @@ class FamiliaresController extends Controller
     /**
      * Show the form for editing the specified resource.
      */
-    public function edit(familiares $familiares)
+    public function edit(familiares $familiar)
     {
-        //
+        return view('familiares.edit', compact('familiar'));
     }
 
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, familiares $familiares)
+    public function update(Request $request, familiares $familiar)
     {
-        //
+        $familiar->update($request->all());
+
+       return redirect()->route('familiares.index');
     }
 
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(familiares $familiares)
+    public function destroy(familiares $familiar)
     {
-        //
+        $familiar->delete();
+        return redirect()->route('familiares.index');
     }
 }

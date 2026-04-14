@@ -12,8 +12,8 @@ class BajaNiniosController extends Controller
      */
     public function index()
     {
-        //
-         return view("baja_ninios.index");
+        $baja_ninios = Baja_Ninios::all();
+        return view('baja_ninios.index', compact('baja_ninios'));
     }
 
     /**
@@ -30,17 +30,14 @@ class BajaNiniosController extends Controller
      */
     public function store(Request $request)
     {
-        //
-         BajaNinios::create($request->all());
-
-        return("ok");
-
+       Baja_Ninios::create($request->all());
+        return redirect()->route('baja_ninios.index');
     }
 
     /**
      * Display the specified resource.
      */
-    public function show(baja_ninios $baja_ninios)
+    public function show(Baja_Ninios $baja_ninio)
     {
         //
     }
@@ -48,24 +45,28 @@ class BajaNiniosController extends Controller
     /**
      * Show the form for editing the specified resource.
      */
-    public function edit(baja_ninios $baja_ninios)
+    public function edit(Baja_Ninios $baja_ninio)
     {
-        //
+        return view('baja_ninios.edit', compact('baja_ninio'));
     }
 
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, baja_ninios $baja_ninios)
+    public function update(Request $request, Baja_Ninios $baja_ninio)
     {
-        //
+        $baja_ninio->update($request->all());
+
+       return redirect()->route('baja_ninios.index');
     }
 
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(baja_ninios $baja_ninios)
+    public function destroy(Baja_Ninios $baja_ninio)
     {
-        //
+        $baja_ninio->delete();
+        return redirect()->route('baja_ninios.index');
+
     }
 }

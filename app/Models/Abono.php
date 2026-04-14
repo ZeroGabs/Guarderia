@@ -3,11 +3,13 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\SoftDeletes;
 
 class Abono extends Model
 {
+    use softDeletes;
     protected $table="abonos";
-    //protected $primary_key="id_abono";
+    protected $primaryKey="id_abono";
     public $timestamps = false;
 
     protected $fillable=[

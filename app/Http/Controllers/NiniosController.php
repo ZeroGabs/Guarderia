@@ -12,8 +12,8 @@ class NiniosController extends Controller
      */
     public function index()
     {
-        //
-        return view("ninios.index");
+        $ninios = Ninios::all();
+        return view('ninios.index', compact('ninios'));
     }
 
     /**
@@ -30,16 +30,14 @@ class NiniosController extends Controller
      */
     public function store(Request $request)
     {
-        //
         Ninios::create($request->all());
-
-        return("ok");
+        return redirect()->route('ninios.index');
     }
 
     /**
      * Display the specified resource.
      */
-    public function show(ninios $ninios)
+    public function show(ninios $ninio)
     {
         //
     }
@@ -47,24 +45,27 @@ class NiniosController extends Controller
     /**
      * Show the form for editing the specified resource.
      */
-    public function edit(ninios $ninios)
+    public function edit(ninios $ninio)
     {
-        //
+        return view('ninios.edit', compact('ninio'));
     }
 
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, ninios $ninios)
+    public function update(Request $request, ninios $ninio)
     {
-        //
+        $ninio->update($request->all());
+
+       return redirect()->route('ninios.index');
     }
 
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(ninios $ninios)
+    public function destroy(ninios $ninio)
     {
-        //
+        $ninio->delete();
+        return redirect()->route('ninios.index');
     }
 }

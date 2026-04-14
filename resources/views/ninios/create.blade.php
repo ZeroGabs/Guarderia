@@ -1,57 +1,56 @@
-@extends('layouts.template')
+@extends("layouts.template")
 
-@section('content')
-<div class="container">
-    <div class="row justify-content-center">
-        <div class="col-md-6">
-            
-            <div class="card shadow-lg">
-                <div class="card-header bg-primary text-white text-center">
-                    <h4>Registro de Niños</h4>
-                </div>
+@section("content")
 
-                <div class="card-body">
-                    <form action="{{route('ninios.store')}}" method="post">
-                        @csrf
-                        <div class="row">
-                            <div class="col-md-6 mb-3">
-                                <label for="id_abono" class="form-label">Id Niño</label>
-                                <input type="number" class="form-control" id="id_ninio" name="id_ninio" placeholder="Ej. 1">
-                            </div>
+<div class="row justify-content-center">
+    <div class="col-md-7">
 
-                            <div class="col-md-6 mb-3">
-                                <label for="matricula" class="form-label">Matrícula</label>
-                                <input type="number" class="form-control" id="matricula" name="matricula" placeholder="1234">
-                            </div>
+        <div class="card shadow-lg border-0">
+            <div class="card-header bg-success text-white text-center">
+                <h4 class="mb-0">Crear un Niño</h4>
+            </div>
+
+            <div class="card-body p-4">
+                <form action="{{url("ninios")}}" method="post">
+                    @csrf
+                    <div class="row">
+                        <div class="col-md-8 mb-3">
+                            <label for="matricula" class="form-label">Matricula Escolar</label>
+                            <input type="number" class="form-control" id="matricula" name="matricula" placeholder="">
                         </div>
+                    </div>
 
-                        <div class="mb-3">
-                            <label for="fecha" class="form-label">Fecha de Incripción</label>
-                            <input type="date" class="form-control" id="fecha" name="fecha">
-                        </div>
+                    <div class="mb-4">
+                        <label for="fecha" class="form-label">Fecha de Incripción</label>
+                        <input type="date" class="form-control" id="fecha" name="fecha">
+                    </div>
 
-                        <div class="mb-3">
-                            <label for="id_persona" class="form-label">Id Persona</label>
-                            <input type="number" class="form-control" id="id_persona" name="id_persona" placeholder="Ej. 1">
-                        </div>
+                    <div class="col-md-8 mb-3">
+                            <label for="id_persona" class="form-label">Persona</label>
+                            <input type="number" class="form-control" id="id_persona" name="id_persona" placeholder="">
+                    </div>
 
-                        <div class="mb-3">
-                            <label for="id_centro" class="form-label">Id Centro</label>
-                            <input type="number" class="form-control" id="id_centro" name="id_centro" placeholder="Ej. 1">
-                        </div>
+                     <div class="col-md-8 mb-3">
+                            <label for="id_centro" class="form-label">Centro al que esta afiliado</label>
+                            <input type="number" class="form-control" id="id_centro" name="id_centro" placeholder="">
+                    </div>
 
-                        <div class="d-grid">
-                            <button class="btn btn-success">
-                                Guardar
-                            </button>
-                        </div>
+                    <div class="d-flex justify-content-between">
+                        <button type="reset" class="btn btn-outline-secondary">
+                            Limpiar
+                        </button>
 
-                    </form>
-                </div>
+                        <button type="submit" class="btn btn-success px-4">
+                            Guardar
+                        </button>
+                    </div>
 
+                </form>
             </div>
 
         </div>
+
     </div>
 </div>
+
 @endsection
