@@ -12,7 +12,21 @@ class FamiliaresController extends Controller
      */
     public function index()
     {
-       $familiares = Familiares::all();
+       $familiares = familiares::join('personas as p_familiar', 'familiares.id_persona', '=', 'p_familiar.id_persona')
+        ->join('parentezcos', 'familiares.id_parentezco', '=', 'parentezcos.id_parentezco')
+        ->join('ninios', 'familiares.id_ninio', '=', 'ninios.id_ninio')
+        ->join('personas as p_ninio', 'ninios.id_persona', '=', 'p_ninio.id_persona')
+        ->select(
+            'familiares.id_fam',
+            'familiares.DNI',
+            'familiares.dir',
+            'p_familiar.nom AS nombre_familiar', // Nombre del adulto
+            'p_familiar.ap AS apellido_familiar',
+            'parentezcos.nombre AS parentesco',    // Ejemplo: Madre, Padre
+            'p_ninio.nom AS nombre_ninio'         // Nombre del menor asignado
+        )
+        ->whereNull('familiares.deleted_at')
+        ->get();
         return view('familiares.index', compact('familiares'));
     }
 

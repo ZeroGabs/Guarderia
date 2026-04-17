@@ -11,7 +11,7 @@
             </div>
 
             <div class="card-body p-4">
-                <form action="{{route("$registro_cuentas.update",$registro_cuenta)}}" method="post">
+                <form action="{{route("registro_cuentas.update",$registro_cuenta)}}" method="post">
                     @csrf
                     @method("PUT")
                     <div class="row">

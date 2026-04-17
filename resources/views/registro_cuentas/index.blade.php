@@ -33,13 +33,13 @@
                         <tr>
                             <td class="fw-bold">{{$loop->index+1}}</td>
                             <td>{{$registro_cuenta->cuenta}}</td>
-                            <td>{{$registro_cuenta->id_fam}}</td>
+                            <td>{{$registro_cuenta->nombre_familiar}}</td>
                             <td>
-                                <a  class="btn btn-warning px-4 mt-4" href="{{route("$registro_cuentas.edit",$registro_cuenta->id_regcuenta) }}">
+                                <a  class="btn btn-warning px-4 mt-4" href="{{route("registro_cuentas.edit",$registro_cuenta->id_regcuenta) }}">
                                     Editar
                                 </a>
 
-                                <form action="{{route("$registro_cuentas.destroy",$registro_cuenta->id_regcuenta)}}" method="post">
+                                <form action="{{route("registro_cuentas.destroy",$registro_cuenta->id_regcuenta)}}" method="post">
                                     @csrf
                                     @method('DELETE')
                                     <button type="submit"  class="btn btn-danger px-4 mt-4">

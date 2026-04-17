@@ -24,9 +24,9 @@
                         <th>No</th>
                         <th>DNI</th>
                         <th>Dirección</th>
-                        <th>No de Persona</th>
-                        <th>No Parentezco</th>
-                        <th>No Niño al que es familia</th>
+                        <th>Nombre</th>
+                        <th>Parentezco</th>
+                        <th>Nombre del Niño al que es familia</th>
                         <th>Acciones</th>
                         <th></th>
                     </tr>
@@ -38,9 +38,9 @@
                             <td class="fw-bold">{{$loop->index+1}}</td>
                             <td>{{$familiar->DNI}}</td>
                             <td>{{$familiar->dir}}</td>
-                            <td>{{$familiar->id_persona}}</td>
-                            <td>{{$familiar->id_parentezco}}</td>
-                            <td>{{$familiar->id_ninio}}</td>
+                            <td>{{$familiar->nombre_familiar}}</td>
+                            <td>{{$familiar->parentesco}}</td>
+                            <td>{{$familiar->nombre_ninio}}</td>
                             <td>
                                 <a  class="btn btn-warning px-4 mt-4" href="{{route("familiares.edit",$familiar->id_fam) }}">
                                     Editar

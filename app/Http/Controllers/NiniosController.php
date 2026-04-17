@@ -12,7 +12,18 @@ class NiniosController extends Controller
      */
     public function index()
     {
-        $ninios = Ninios::all();
+        $ninios = ninios::join('personas', 'ninios.id_persona', '=', 'personas.id_persona')
+        ->join('centros', 'ninios.id_centro', '=', 'centros.id_centro')
+        ->select(
+            'ninios.id_ninio',
+            'ninios.matricula',
+            'ninios.fecha',
+            'personas.nom AS nombre_ninio', // Alias para la vista
+            'personas.ap AS apellido_paterno',
+            'centros.nom AS nombre_centro'   // Alias para el centro
+        )
+        ->whereNull('ninios.deleted_at') // Filtro para Soft Deletes
+        ->get();
         return view('ninios.index', compact('ninios'));
     }
 

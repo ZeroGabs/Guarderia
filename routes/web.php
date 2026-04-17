@@ -11,6 +11,7 @@ use App\Http\Controllers\CentrosController;
 use App\Http\Controllers\PlatosController;
 use App\Http\Controllers\IngredientesController;
 use App\Http\Controllers\RegistroCuentasController;
+use App\Http\Controllers\MenusController;
 Route::get('/', function () {
     return view('home');
 });
@@ -25,6 +26,7 @@ Route::resource("centros",CentrosController::class);
 Route::resource("platos",PlatosController::class);
 Route::resource("ingredientes",IngredientesController::class);
 Route::resource("registro_cuentas",RegistroCuentasController::class);
+Route::resource("menus",MenusController::class);
 Auth::routes();
 
 Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name('home');

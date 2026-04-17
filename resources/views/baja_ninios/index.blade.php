@@ -33,7 +33,7 @@
                     @foreach($baja_ninios as $baja_ninio)
                         <tr>
                             <td class="fw-bold">{{$loop->index+1}}</td>
-                            <td>{{$baja_ninio->id_ninio}}</td>
+                            <td>{{$baja_ninio->nombre_ninio}}</td>
                             <td>{{$baja_ninio->motivo}}</td>
                             <td>
                                 <span class="badge bg-info text-dark">

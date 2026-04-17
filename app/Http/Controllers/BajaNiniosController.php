@@ -12,7 +12,17 @@ class BajaNiniosController extends Controller
      */
     public function index()
     {
-        $baja_ninios = Baja_Ninios::all();
+        $baja_ninios = baja_ninios::join('ninios', 'baja_ninios.id_ninio', '=', 'ninios.id_ninio')
+        ->join('personas', 'ninios.id_persona', '=', 'personas.id_persona')
+        ->select(
+            'baja_ninios.id_baja',
+            'baja_ninios.motivo',
+            'baja_ninios.fecha',
+            'personas.nom AS nombre_ninio', // Para mostrar en la tabla
+            'personas.ap AS apellido_ninio'
+        )
+        ->whereNull('baja_ninios.deleted_at') // Respeta los Soft Deletes
+        ->get();
         return view('baja_ninios.index', compact('baja_ninios'));
     }
 

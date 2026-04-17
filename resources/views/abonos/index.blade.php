@@ -24,7 +24,9 @@
                         <th>No</th>
                         <th>Cantidad</th>
                         <th>Fecha</th>
-                        <th>No. de Cuenta</th>
+                        <th>Nombre del niño</th>
+                        <th>Nombre del familiar</th>
+                        <th>Cuenta</th>
                         <th>Acciones</th>
                     </tr>
                     </thead>
@@ -35,7 +37,9 @@
                             <td class="fw-bold">{{$loop->index+1}}</td>
                             <td>{{$abono->cantidad}}</td>
                             <td>{{$abono->fecha}}</td>
-                            <td>{{$abono->id_regcuenta}}</td>
+                            <td>{{$abono->nombre_ninio}}</td>
+                             <td>{{$abono->nombre_tutor}}</td>
+                            <td>{{$abono->cuenta}}</td>
                             <td>
                                 <a  class="btn btn-warning px-4 mt-4" href="{{route("abonos.edit",$abono->id_abono) }}">
                                     Editar

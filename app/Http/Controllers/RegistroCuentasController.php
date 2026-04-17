@@ -12,7 +12,18 @@ class RegistroCuentasController extends Controller
      */
     public function index()
     {
-        $registro_cuentas = registro_cuentas::all();
+        $registro_cuentas = registro_cuentas::join('familiares', 'registro_cuentas.id_fam', '=', 'familiares.id_fam')
+        ->join('personas as p_familiar', 'familiares.id_persona', '=', 'p_familiar.id_persona')
+        ->join('ninios', 'familiares.id_ninio', '=', 'ninios.id_ninio')
+        ->join('personas as p_ninio', 'ninios.id_persona', '=', 'p_ninio.id_persona')
+        ->select(
+            'registro_cuentas.id_regcuenta',
+            'registro_cuentas.cuenta',
+            'p_familiar.nom AS nombre_familiar', // Alias para el tutor
+            'p_familiar.ap AS apellido_familiar',
+            'p_ninio.nom AS nombre_ninio'         // Alias para el niño
+        )
+        ->get();
         return view('registro_cuentas.index', compact('registro_cuentas'));
     }
 

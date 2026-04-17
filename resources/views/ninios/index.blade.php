@@ -24,8 +24,8 @@
                         <th>No</th>
                         <th>Matrícula</th>
                         <th>Fecha de Incripción</th>
-                        <th>Id de la Persona afiliado</th>
-                        <th>Id del Centro afiliado</th>
+                        <th>Nombre de la persona afiliado</th>
+                        <th>Nombre Centro afiliado</th>
                         <th>Acciones</th>
                     </tr>
                     </thead>
@@ -40,8 +40,8 @@
                                     {{$ninio->fecha}}
                                 </span>
                             </td>
-                            <td>{{$ninio->id_persona}}</td>
-                            <td>{{$ninio->id_centro}}</td>
+                            <td>{{$ninio->nombre_ninio}}</td>
+                            <td>{{$ninio->nombre_centro}}</td>
                             <td>
                                 <a  class="btn btn-warning px-4 mt-4" href="{{route("ninios.edit",$ninio->id_ninio) }}">
                                     Editar
