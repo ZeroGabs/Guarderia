@@ -32,17 +32,36 @@ class CentrosController extends Controller
      */
     public function store(Request $request)
     {
-       Centros::create($request->all());
-       return redirect()->route('centros.index');
+       // 1. Validar los datos que vienen del formulario
+        $request->validate([
+            'nombre' => 'required|string|max:255',
+            'costo'  => 'required|numeric|min:0',
+        ], [
+            // Mensajes personalizados (opcional para mantener el tono amigable)
+            'nombre.required' => '¡Uy! Olvidaste ponerle un nombre al centro.',
+            'costo.required'  => 'Es necesario asignar un costo mensual.',
+            'costo.numeric'   => 'El costo debe ser un número válido.',
+        ]);
+
+        // 2. Crear el registro utilizando el modelo
+        Centros::create([
+            'nom' => $request->nombre,
+            'costo'  => $request->costo,
+        ]);
+
+        // 3. Redirigir al listado con un mensaje de éxito
+        return redirect()->route('centros.index')
+            ->with('success', '¡Genial! El centro "' . $request->nombre . '" se ha creado correctamente.');
     }
 
     /**
      * Display the specified resource.
      */
-    public function show(Centros $centro)
+    public function show($id_centro)
     {
-        //
-        return "hola desde show";
+        $centro = Centros::findOrFail($id_centro);
+    
+        return view('centros.show', compact('centro'));
     }
 
     /**

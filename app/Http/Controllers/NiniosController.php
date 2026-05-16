@@ -18,9 +18,9 @@ class NiniosController extends Controller
             'ninios.id_ninio',
             'ninios.matricula',
             'ninios.fecha',
-            'personas.nom AS nombre_ninio', // Alias para la vista
+            'personas.nom AS nombre_ninio', 
             'personas.ap AS apellido_paterno',
-            'centros.nom AS nombre_centro'   // Alias para el centro
+            'centros.nom AS nombre_centro'   
         )
         ->whereNull('ninios.deleted_at') // Filtro para Soft Deletes
         ->get();

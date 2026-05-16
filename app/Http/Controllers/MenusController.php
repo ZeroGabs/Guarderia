@@ -6,7 +6,7 @@ use App\Models\Menu;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 
-class MenuController extends Controller
+class MenusController extends Controller
 {
     public function index()
     {
@@ -25,8 +25,8 @@ class MenuController extends Controller
 
     public function create()
     {
-        $ingredientes = DB::table('ingredientes')->get();
-        $platos = DB::table('platos')->get();
+        $ingredientes = ingredientes ::table('ingredientes')->get();
+        $platos = platos ::table('platos')->get();
         
         return view('menu.create', compact('platos', 'ingredientes'));
     }

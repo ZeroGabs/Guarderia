@@ -30,7 +30,8 @@ class AbonoController extends Controller
      */
     public function create()
     {
-        //
+        
+
         return view("abonos.create");
     }
 

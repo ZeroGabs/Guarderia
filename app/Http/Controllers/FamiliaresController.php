@@ -46,6 +46,7 @@ class FamiliaresController extends Controller
     {
         Familiares::create($request->all());
         return redirect()->route('familiares.index');
+        
     }
 
     /**

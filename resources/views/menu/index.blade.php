@@ -1,14 +1,21 @@
 @extends("layouts.template")
 
 @section("content")
-<div class="container mt-4">
-    <div class="d-flex justify-content-between align-items-center mb-4">
-        <h2 class="text-secondary">Composición de Menús (Platos e Ingredientes)</h2>
-        <a href="{{ route('menus.create') }}" class="btn btn-success">
-            <i class="fas fa-plus"></i> Asignar Ingrediente
-        </a>
-    </div>
 
+<div class="row justify-content-center">
+    <div class="col-md-7">
+        <div class="card shadow-lg border-0">
+            <div class="card-header bg-success text-white text-center">
+                <h4 class="mb-0">Lista de Menus</h4>
+
+                <div class="col-1">
+                    <a  class="btn btn-success px-4 mt-4" href="{{url('menus/create')}}">
+                        Registrar
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
     @if(session('success'))
         <div class="alert alert-success alert-dismissible fade show" role="alert">
             {{ session('success') }}

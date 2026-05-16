@@ -46,7 +46,8 @@ class PersonasController extends Controller
      */
     public function show(Personas $persona)
     {
-        return "hola desde show";
+        $personas = Personas::findOrFail($id);
+        return view('personas.show', compact('personas'));
 
         //
     }

@@ -7,7 +7,7 @@
 
         <div class="card shadow-lg border-0">
             <div class="card-header bg-success text-white text-center">
-                <h4 class="mb-0">Crear una persona</h4>
+                <h4 class="mb-0">Agregar a una persona</h4>
             </div>
 
             <div class="card-body p-4">
